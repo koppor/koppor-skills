@@ -22,7 +22,7 @@ written to be agent-agnostic and reusable by anyone.
 | `notations` | [`fmc`](skills/notations/fmc/SKILL.md) | Draw **FMC block diagrams** (agents, storages, channels, accesses) as native **PowerPoint** shapes with **python-pptx**, from a `.pptx` stencil or a Python library, exactly as on the FMC reference sheet. |
 | `notations` | [`uml`](skills/notations/uml/SKILL.md) | Draw and check **UML 2.5.1** diagrams (class, object, sequence, activity, state machine, use case, communication, component, deployment) with the right arrowheads, triangles, and diamonds: checklist with spec clauses, **TikZ** styles, and a **python-pptx** library. |
 | `jabref` | _(maintained at JabRef)_ | BibTeX/biblatex management lives in [JabRef's own skills](https://github.com/JabRef/jabref/tree/main/skills/users): [`jabkit`](https://github.com/JabRef/jabref/blob/main/skills/users/jabkit/SKILL.md) (metadata lookup, DOI → BibTeX, consistency check, citation keys, search), `bibtex-library-management`, `pdf-to-bibtex`, `pdf-extract-references`. Not copied here. |
-| `research` | _(planned)_ | Literature and research-workflow helpers. |
+| `research` | [`find-reference`](skills/research/find-reference/SKILL.md) | Find a citable source for one claim by asking **scienceOS** through the Claude in Chrome extension, then verify every DOI and year at doi.org. |
 
 ## Install
 
