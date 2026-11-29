@@ -43,6 +43,9 @@ const isWin = process.platform === 'win32';
 
 const MD_EXT = new Set(['.md', '.markdown', '.mdown', '.mkd']);
 const GRAMMA_KEY = '@textlint-rule/gramma';
+// Fixed copy of the gramma rule (the published one crashes on LanguageTool matches without
+// replacements); the config keeps GRAMMA_KEY, the runner swaps in this file.
+const grammaSafeRule = join(assetsDir, 'rules', 'gramma-safe.js');
 
 let hadToolError = false;
 
@@ -184,8 +187,10 @@ async function buildTextlintConfig() {
   }
   if (config.rules && config.rules[GRAMMA_KEY]) {
     if (await ensureLanguageTool()) {
-      if (config.rules[GRAMMA_KEY] === true) config.rules[GRAMMA_KEY] = {};
-      config.rules[GRAMMA_KEY].api_url = LT_URL;
+      const options = config.rules[GRAMMA_KEY] === true ? {} : config.rules[GRAMMA_KEY];
+      options.api_url = LT_URL;
+      delete config.rules[GRAMMA_KEY];
+      config.rules[grammaSafeRule] = options;
     } else {
       warn('LanguageTool unavailable — continuing without grammar checks (textlint + Vale only).');
       delete config.rules[GRAMMA_KEY];
@@ -233,8 +238,9 @@ function runTextlint(file, configPath) {
   const findings = [];
   for (const entry of parsed) {
     for (const m of entry.messages || []) {
-      const rule = m.ruleId || 'textlint';
-      const source = rule.includes('gramma') ? 'languagetool' : 'textlint';
+      let rule = m.ruleId || 'textlint';
+      if (rule.includes('gramma')) rule = GRAMMA_KEY; // the swapped-in rule's id is its path
+      const source = rule === GRAMMA_KEY ? 'languagetool' : 'textlint';
       findings.push({
         file,
         line: m.line ?? null,

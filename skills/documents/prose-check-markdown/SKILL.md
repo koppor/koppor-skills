@@ -21,7 +21,10 @@ what CI would find.
 | [markdownlint](https://github.com/DavidAnson/markdownlint) | Markdown structure: headings, lists, blank lines |
 
 LanguageTool runs *inside* the textlint pass (rule `@textlint-rule/gramma`), so it is
-markup-aware and its hits arrive in the same JSON. The bundled runner
+markup-aware and its hits arrive in the same JSON. The published rule crashes on
+LanguageTool matches without a suggested replacement and then loses all findings of the
+file; the runner therefore loads a fixed copy,
+[`assets/rules/gramma-safe.js`](assets/rules/gramma-safe.js), under the same rule name. The bundled runner
 [`scripts/check-md.mjs`](scripts/check-md.mjs) drives all six and emits one merged JSON
 array — that unified output is what you act on.
 

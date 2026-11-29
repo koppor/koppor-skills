@@ -6,9 +6,11 @@
   "license": "MIT",
   "devDependencies": {
     "@textlint-rule/textlint-rule-gramma": "^1.0.2",
+    "gramma": "^1.6.0",
     "markdownlint-cli2": "^0.23.3",
     "textlint": "^15.7.1",
     "textlint-rule-terminology": "^5.2.16",
-    "textlint-rule-write-good": "^2.0.0"
+    "textlint-rule-write-good": "^2.0.0",
+    "textlint-util-to-string": "^3.1.1"
   }
 }
