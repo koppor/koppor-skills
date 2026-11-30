@@ -55,12 +55,14 @@ Two failures that a quick read misses, both from a real draft:
 | C4 | submit | The contributions listed in the introduction are the ones the conclusion reports | compare both lists |
 | C5 | submit | Every claim that needs a source has one | read; skill `find-reference` for the gaps |
 | C6 | submit | Evaluation and replicability reporting is complete (threats to validity, data availability, GenAI statement, replication package) | a replicability check, if such a skill is installed |
+| C7 | every | No heading is directly followed by a lower-level heading: a section that has subsections starts with at least one sentence that outlines them | search the source for a sectioning command directly after another; read the table of contents against the text |
 
 ## D Figures, tables, listings
 
 | # | Stage | Item | How to check |
 | --- | --- | --- | --- |
 | D1 | submit | Every figure is readable at print size; the smallest text is not smaller than the caption font | render the pages, look at them |
+| D1a | submit | All text in all figures has one printed size and regular weight. Its relation to the caption font follows the template: never larger than the caption (a figure with larger text looks too heavy), and as close to it as the widest figure allows | render the pages and compare figure text with the captions; compare fonts across figures |
 | D2 | submit | Diagrams follow their notation (UML, BPMN, ...) | compare with the specification, element by element |
 | D3 | submit | Nothing runs into the margin (overfull boxes, wide tables, long URLs, listings) | log (`Overfull \hbox`), rendered pages |
 | D4 | submit | Captions say what is shown and stand alone | read the captions without the text |
