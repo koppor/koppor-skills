@@ -4,7 +4,89 @@
   },
   "rules": {
     "terminology": {
-      "defaultTerms": true
+      "defaultTerms": true,
+      "terms": [
+        [
+          "and colleagues",
+          "et al."
+        ],
+        [
+          "a lot of",
+          "many"
+        ],
+        [
+          "lots of",
+          "many"
+        ],
+        [
+          "\\bway (more|less|better|worse)\\b",
+          "much $1"
+        ],
+        [
+          "\\bnowadays\\b",
+          "today"
+        ],
+        [
+          "\\bnewbies?\\b",
+          "novice"
+        ],
+        [
+          "\\bnew comers?\\b",
+          "newcomer"
+        ],
+        [
+          "\\bdon['’]t\\b",
+          "do not"
+        ],
+        [
+          "\\bdoesn['’]t\\b",
+          "does not"
+        ],
+        [
+          "\\bdidn['’]t\\b",
+          "did not"
+        ],
+        [
+          "\\bisn['’]t\\b",
+          "is not"
+        ],
+        [
+          "\\baren['’]t\\b",
+          "are not"
+        ],
+        [
+          "\\bwasn['’]t\\b",
+          "was not"
+        ],
+        [
+          "\\bcan['’]t\\b",
+          "cannot"
+        ],
+        [
+          "\\bwon['’]t\\b",
+          "will not"
+        ],
+        [
+          "\\bit['’]s\\b",
+          "it is"
+        ],
+        [
+          "\\bthat['’]s\\b",
+          "that is"
+        ],
+        [
+          "\\bthere['’]s\\b",
+          "there is"
+        ],
+        [
+          "\\bI think\\b",
+          "this paper argues"
+        ],
+        [
+          "\\bI believe\\b",
+          "this paper argues"
+        ]
+      ]
     },
     "write-good": true
   }

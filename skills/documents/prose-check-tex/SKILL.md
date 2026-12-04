@@ -34,6 +34,10 @@ ignored — and **spelling and grammar** through TeXtidote, which removes the ma
 and maps the findings back to the source lines. An alternative for grammar is `ltex-cli`
 (LanguageTool with a native LaTeX parser): [references/ltex.md](references/ltex.md).
 
+The `terminology` rule also carries a list for the academic register (contractions, "nowadays",
+"I think", ...) in `assets/textlintrc.json`. What to avoid in a paper and what to write instead,
+including the cases no tool can decide: [references/academic-register.md](references/academic-register.md).
+
 ## Setup
 
 - **Node.js ≥ 18**. The runner runs `npm install` in `assets/` automatically on first use;
